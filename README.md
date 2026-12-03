@@ -1,102 +1,51 @@
 
-void updateMonitor()
-{
-  int i;
-  int waiting;
-  int active;
 
-  long remaining;
-  long channelRemaining;
-  long cycleElapsed;
+Subject: Request for Correction and Clarification of Pending Form I-765 – STEM OPT Extension
 
-  char remainingText[32];
-  char totalText[32];
-  char cycleText[32];
+Name: Prudhvi Cherukuri
 
-  remaining=0;
-  waiting=0;
-  active=0;
-  cycleElapsed=0;
+SEVIS ID: N0033977289
 
-  for(i=0;i<6;i++)
-  {
-    if(sys[i]==0)
-      continue;
+USCIS Receipt Number: IOE9657655670
 
-    active++;
+Date: December 3, 2026
 
-    if(state[i]==1 || state[i]==2)
-      waiting=1;
+Dear USCIS Officer,
 
-    channelRemaining=
-      (floatDuration-floatTicks[i]+9)/10;
+While reviewing my submitted Form I-765 for the STEM OPT extension, I noticed an incorrect E-Verify Company Identification Number and certain information that appears blank in the downloaded application.
 
-    if(channelRemaining<0)
-      channelRemaining=0;
+I respectfully request that the following corrected and clarified information be considered when adjudicating my pending application.
 
-    if(channelRemaining>remaining)
-      remaining=channelRemaining;
+1. E-Verify Company Identification Number (Item 28.c)
 
-    if(floatTicks[i]/10>cycleElapsed)
-      cycleElapsed=floatTicks[i]/10;
-  }
+Employer Name: Protek Talent Inc.
 
-  if(active==0)
-  {
-    remaining=300;
-    cycleElapsed=0;
-  }
+Incorrect E-Verify Number: 2826745
 
-  if(cycleElapsed>300)
-    cycleElapsed=300;
+Correct E-Verify Number: 2411281
 
-  if(remaining>300)
-    remaining=300;
+My employer has confirmed the correct E-Verify number.
 
-  if(remaining<0)
-    remaining=0;
+2. City/Town/Village of Birth (Item 15.a)
 
-  snprintf(remainingText,
-           elcount(remainingText),
-           "%02d:%02d:%02d",
-           remaining/3600,
-           (remaining%3600)/60,
-           remaining%60);
+Jangareddygudem
 
-  snprintf(totalText,
-           elcount(totalText),
-           "%02d:%02d:%02d",
-           elapsedSec/3600,
-           (elapsedSec%3600)/60,
-           elapsedSec%60);
+3. State/Province of Birth (Item 15.b)
 
-  snprintf(cycleText,
-           elcount(cycleText),
-           "%02d:%02d:%02d",
-           cycleElapsed/3600,
-           (cycleElapsed%3600)/60,
-           cycleElapsed%60);
+Andhra Pradesh, India
 
-  @sysvar::TestMonitor::CurrentCycle=cycle;
+4. Immigration Status at Last Arrival (Item 24)
 
-  @sysvar::TestMonitor::TotalElapsedSec=
-    elapsedSec;
+F-1 Student
 
-  @sysvar::TestMonitor::RemainingSec=
-    remaining;
+The information in Items 15.a, 15.b, and 24 appears blank in my downloaded application. I am providing these details for clarification and to ensure the accuracy and completeness of my application.
 
-  @sysvar::TestMonitor::CycleElapsedSec=
-    cycleElapsed;
+I apologize for the inadvertent E-Verify error and respectfully request that USCIS consider the information provided above.
 
-  sysSetVariableString(
-    sysvar::TestMonitor::RemainingTime,
-    remainingText);
+Thank you for your time and consideration.
 
-  sysSetVariableString(
-    sysvar::TestMonitor::TotalElapsedTime,
-    totalText);
+Sincerely,
 
-  sysSetVariableString(
-    sysvar::TestMonitor::CycleElapsedTime,
-    cycleText);
-}
+Prudhvi Cherukuri
+
+Signature: __________________________
